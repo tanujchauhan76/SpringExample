@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="userDataProvider" class="com.loose.coupling.UserDatabaseProvider"/>
+    <bean id="userManager" class="com.loose.coupling.UserManager">
+        <constructor-arg ref="userDataProvider"/>
+    </bean>
+
+    <bean id="NewDatabaseProvider" class="com.loose.coupling.NewDatabaseProvider"/>
+    <bean id="NewUserManagerWithNewDB" class="com.loose.coupling.UserManager">
+        <constructor-arg ref="NewDatabaseProvider"/>
+    </bean>
+
+    <bean id="WebServiceDataProvider" class="com.loose.coupling.WebServiceDataProvider"/>
+    <bean id="UserManagerWithWS" class="com.loose.coupling.UserManager">
+        <constructor-arg ref="WebServiceDataProvider"/>
+    </bean>
+
+
+</beans>
